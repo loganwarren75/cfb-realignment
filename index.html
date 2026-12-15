@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101e34">
+  <meta name="description" content="Build a college football realignment, move FBS programs between conferences, and compare campus distances, rivalries and schedules.">
+  <title>CFB Realign — College Football Conference Builder</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="calendar.js"></script>
+  <script defer src="season.js"></script>
+  <script defer src="schedule.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <div class="brand"><img src="mark.svg" width="48" height="36" alt=""><span>CFB</span>REALIGN</div>
+      <nav aria-label="Views">
+        <button data-view="board" data-icon="board">Board</button>
+        <button data-view="schedule" data-icon="calendar">Schedule</button>
+        <button data-view="map" data-icon="map">Map</button>
+        <button data-view="impact" data-icon="chart">Impact</button>
+      </nav>
+      <div class="row">
+        <button data-action="save" class="btn ghost" data-icon="save">Save</button>
+        <button data-action="share" class="btn yellow" data-icon="share">Share</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="toolbar" aria-label="Alignment controls">
+      <div class="summary">
+        <h1><button data-action="open" aria-label="Choose alignment" title="Choose alignment"><span id="name"></span><i data-icon="down"></i></button></h1>
+        <div class="counts" id="counts"></div>
+      </div>
+      <div class="actions row">
+        <div class="history row">
+          <button class="square" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-icon="undo"></button>
+          <button class="square" data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-icon="redo"></button>
+        </div>
+        <button class="btn plain" data-action="reset" data-icon="reset">Reset</button>
+        <button class="btn primary" data-action="add" data-icon="plus">Add conference</button>
+      </div>
+    </section>
+    <div id="content"></div>
+    <noscript>Please enable JavaScript to edit conferences.</noscript>
+    <footer><span>CFB Realign &nbsp; / &nbsp; 2026 FBS</span><button data-action="about" data-icon="info">How it works &amp; sources</button></footer>
+  </main>
+  <dialog aria-labelledby="dialogTitle"><div id="panel"></div></dialog>
+  <div id="toast" role="status"></div>
+  <input type="file" id="upload" accept=".json,application/json" hidden>
+</body>
+</html>
