@@ -9,6 +9,7 @@ const css = read('style.css').toString()
   .replace(/url\((fonts\/[a-z]+\.woff2)\)/g,(_,file)=>'url('+uri('font/woff2',file)+')')
   .replace('url(states.svg)','url('+uri('image/svg+xml','states.svg')+')');
 const html = read('index.html').toString()
+  .replace('"apple-touch-icon.png"','"'+uri('image/png','apple-touch-icon.png')+'"')
   .replaceAll('"mark.svg"','"'+uri('image/svg+xml','mark.svg')+'"')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>')
   .replace(/ *<script defer .+<\/script>\s*/g,'')
